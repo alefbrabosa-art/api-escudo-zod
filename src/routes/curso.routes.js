@@ -1,10 +1,10 @@
 const express = require('express'); 
 const router = express.Router(); 
-const { validarDados } = require('../middlewares/validar'); 
+const { validarDados } = require('../middleware/validar');
 const { cursoSchema } = require('../schemas/escola.schema'); 
-const { listarCursos, criarCurso } = require('../controllers/curso.controller');
+const { listarCursos, criarCurso } = require('../controller/curso.controller');
 
 router.get('/', listarCursos); 
-router.post('/', validar(cursoSchema), criarCurso);
+router.post('/', validarDados(cursoSchema), criarCurso);
 
 module.exports = router;
